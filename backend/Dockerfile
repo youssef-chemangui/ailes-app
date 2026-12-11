@@ -1,0 +1,15 @@
+# Image du backend : construite par la CI, lancée par docker compose.
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /src
+COPY pom.xml .
+RUN mvn -q -B dependency:go-offline
+COPY src src
+RUN mvn -q -B package -DskipTests
+
+FROM eclipse-temurin:21-jre
+WORKDIR /app
+COPY --from=build /src/target/ailes-backend-*.jar app.jar
+RUN mkdir -p /donnees/fichiers && chown -R 1000 /donnees
+USER 1000
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]

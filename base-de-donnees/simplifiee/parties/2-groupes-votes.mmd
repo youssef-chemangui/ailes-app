@@ -1,0 +1,59 @@
+erDiagram
+  personne {
+    SERIAL id PK
+    VARCHAR prenom
+    VARCHAR nom
+    VARCHAR email UK
+    VARCHAR mot_de_passe
+    VARCHAR role
+    DATE fin_adhesion
+  }
+  groupe {
+    SERIAL id PK
+    VARCHAR nom UK
+    INT responsable_id FK
+  }
+  membre_groupe {
+    INT groupe_id PK, FK
+    INT personne_id PK, FK
+  }
+  feuille {
+    SERIAL id PK
+    INT groupe_id FK
+    VARCHAR titre
+    TEXT contenu
+  }
+  vote {
+    SERIAL id PK
+    VARCHAR titre
+    VARCHAR type
+    VARCHAR portee
+    INT groupe_id FK
+    INT feuille_id FK
+    INT organisateur_id FK
+    VARCHAR etat
+    INT tour
+    TIMESTAMP fin
+    INT inscrits
+    VARCHAR resultat
+  }
+  vote_option {
+    INT vote_id PK, FK
+    VARCHAR libelle PK
+    INT voix
+  }
+  emargement {
+    INT vote_id PK, FK
+    INT tour PK
+    INT personne_id PK, FK
+  }
+  personne ||--o{ groupe : "responsable_id"
+  groupe ||--o{ membre_groupe : "groupe_id"
+  personne ||--o{ membre_groupe : "personne_id"
+  groupe ||--o{ feuille : "groupe_id"
+  groupe |o--o{ vote : "groupe_id"
+  feuille |o--o{ vote : "feuille_id"
+  personne ||--o{ vote : "organisateur_id"
+  vote ||--o{ vote_option : "vote_id"
+  vote ||--o{ emargement : "vote_id"
+  personne ||--o{ emargement : "personne_id"

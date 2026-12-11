@@ -1,0 +1,40 @@
+erDiagram
+  personne {
+    SERIAL id PK
+    VARCHAR prenom
+    VARCHAR nom
+    VARCHAR email UK
+    VARCHAR mot_de_passe
+    VARCHAR role
+    DATE fin_adhesion
+  }
+  groupe {
+    SERIAL id PK
+    VARCHAR nom UK
+    INT responsable_id FK
+  }
+  evenement {
+    SERIAL id PK
+    VARCHAR titre
+    VARCHAR type
+    TIMESTAMP debut
+    TIMESTAMP fin
+    VARCHAR lieu
+    VARCHAR lien_visio
+    VARCHAR visibilite
+    INT groupe_id FK
+    INT places
+    INT organisateur_id FK
+    TIMESTAMP limite_desistement
+    VARCHAR motif_annulation
+  }
+  inscription {
+    INT evenement_id PK, FK
+    INT personne_id PK, FK
+    TIMESTAMP inscrit_le
+  }
+  personne ||--o{ groupe : "responsable_id"
+  groupe |o--o{ evenement : "groupe_id"
+  personne ||--o{ evenement : "organisateur_id"
+  evenement ||--o{ inscription : "evenement_id"
+  personne ||--o{ inscription : "personne_id"

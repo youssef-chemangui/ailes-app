@@ -1,0 +1,129 @@
+erDiagram
+  personne {
+    SERIAL id PK
+    VARCHAR prenom
+    VARCHAR nom
+    VARCHAR email UK
+    VARCHAR mot_de_passe
+    VARCHAR role
+    DATE fin_adhesion
+  }
+  demande_adhesion {
+    SERIAL id PK
+    VARCHAR prenom
+    VARCHAR nom
+    VARCHAR email
+    DATE date_naissance
+    VARCHAR statut
+    VARCHAR etat
+    VARCHAR motif_refus
+    TIMESTAMP recue_le
+    INT traitee_par FK
+    INT personne_id FK
+  }
+  piece_justificative {
+    SERIAL id PK
+    INT demande_id FK
+    VARCHAR nature
+    INT verifiee_par FK
+    TIMESTAMP deposee_le
+  }
+  paiement {
+    SERIAL id PK
+    INT personne_id FK
+    INT montant_centimes
+    VARCHAR moyen
+    DATE paye_le
+  }
+  groupe {
+    SERIAL id PK
+    VARCHAR nom UK
+    INT responsable_id FK
+  }
+  membre_groupe {
+    INT groupe_id PK, FK
+    INT personne_id PK, FK
+  }
+  evenement {
+    SERIAL id PK
+    VARCHAR titre
+    VARCHAR type
+    TIMESTAMP debut
+    TIMESTAMP fin
+    VARCHAR lieu
+    VARCHAR lien_visio
+    VARCHAR visibilite
+    INT groupe_id FK
+    INT places
+    INT organisateur_id FK
+    TIMESTAMP limite_desistement
+    VARCHAR motif_annulation
+  }
+  inscription {
+    INT evenement_id PK, FK
+    INT personne_id PK, FK
+    TIMESTAMP inscrit_le
+  }
+  document {
+    SERIAL id PK
+    VARCHAR titre
+    INT auteur_id FK
+    VARCHAR portee
+    INT groupe_id FK
+    INT taille_octets
+    VARCHAR officiel
+    VARCHAR motif_refus
+    INT valide_par FK
+  }
+  feuille {
+    SERIAL id PK
+    INT groupe_id FK
+    VARCHAR titre
+    TEXT contenu
+  }
+  vote {
+    SERIAL id PK
+    VARCHAR titre
+    VARCHAR type
+    VARCHAR portee
+    INT groupe_id FK
+    INT feuille_id FK
+    INT organisateur_id FK
+    VARCHAR etat
+    INT tour
+    TIMESTAMP fin
+    INT inscrits
+    VARCHAR resultat
+  }
+  vote_option {
+    INT vote_id PK, FK
+    VARCHAR libelle PK
+    INT voix
+  }
+  emargement {
+    INT vote_id PK, FK
+    INT tour PK
+    INT personne_id PK, FK
+  }
+  personne |o--o{ demande_adhesion : "traitee_par"
+  personne |o--o{ demande_adhesion : "personne_id"
+  demande_adhesion ||--o{ piece_justificative : "demande_id"
+  personne |o--o{ piece_justificative : "verifiee_par"
+  personne ||--o{ paiement : "personne_id"
+  personne ||--o{ groupe : "responsable_id"
+  groupe ||--o{ membre_groupe : "groupe_id"
+  personne ||--o{ membre_groupe : "personne_id"
+  groupe |o--o{ evenement : "groupe_id"
+  personne ||--o{ evenement : "organisateur_id"
+  evenement ||--o{ inscription : "evenement_id"
+  personne ||--o{ inscription : "personne_id"
+  personne ||--o{ document : "auteur_id"
+  groupe |o--o{ document : "groupe_id"
+  personne |o--o{ document : "valide_par"
+  groupe ||--o{ feuille : "groupe_id"
+  groupe |o--o{ vote : "groupe_id"
+  feuille |o--o{ vote : "feuille_id"
+  personne ||--o{ vote : "organisateur_id"
+  vote ||--o{ vote_option : "vote_id"
+  vote ||--o{ emargement : "vote_id"
+  personne ||--o{ emargement : "personne_id"

@@ -1,0 +1,89 @@
+// AILES, base simplifiée : Groupes de travail, feuilles et votes
+// À coller sur https://dbdiagram.io/d
+
+Table "personne" {
+  "id" SERIAL [pk, increment]
+  "prenom" VARCHAR(80) [not null]
+  "nom" VARCHAR(80) [not null]
+  "email" VARCHAR(254) [unique, not null]
+  "mot_de_passe" VARCHAR(100) [not null]
+  "role" VARCHAR(20) [not null]
+  "fin_adhesion" DATE
+}
+
+Table "groupe" {
+  "id" SERIAL [pk, increment]
+  "nom" VARCHAR(100) [unique, not null]
+  "responsable_id" INT [not null]
+}
+
+Table "membre_groupe" {
+  "groupe_id" INT [not null]
+  "personne_id" INT [not null]
+
+  Indexes {
+    (groupe_id, personne_id) [pk]
+  }
+}
+
+Table "feuille" {
+  "id" SERIAL [pk, increment]
+  "groupe_id" INT [not null]
+  "titre" VARCHAR(150) [not null]
+  "contenu" TEXT [not null, default: '']
+}
+
+Table "vote" {
+  "id" SERIAL [pk, increment]
+  "titre" VARCHAR(120) [not null]
+  "type" VARCHAR(12) [not null]
+  "portee" VARCHAR(10) [not null]
+  "groupe_id" INT
+  "feuille_id" INT
+  "organisateur_id" INT [not null]
+  "etat" VARCHAR(12) [not null, default: 'preparation']
+  "tour" INT [not null, default: 1]
+  "fin" TIMESTAMP
+  "inscrits" INT [not null, default: 0]
+  "resultat" VARCHAR(300)
+}
+
+Table "vote_option" {
+  "vote_id" INT [not null]
+  "libelle" VARCHAR(100) [not null]
+  "voix" INT [not null, default: 0]
+
+  Indexes {
+    (vote_id, libelle) [pk]
+  }
+}
+
+Table "emargement" {
+  "vote_id" INT [not null]
+  "tour" INT [not null]
+  "personne_id" INT [not null]
+
+  Indexes {
+    (vote_id, tour, personne_id) [pk]
+  }
+}
+
+Ref:"personne"."id" < "groupe"."responsable_id"
+
+Ref:"groupe"."id" < "membre_groupe"."groupe_id" [delete: cascade]
+
+Ref:"personne"."id" < "membre_groupe"."personne_id" [delete: cascade]
+
+Ref:"groupe"."id" < "feuille"."groupe_id" [delete: cascade]
+
+Ref:"groupe"."id" < "vote"."groupe_id" [delete: cascade]
+
+Ref:"feuille"."id" < "vote"."feuille_id" [delete: set null]
+
+Ref:"personne"."id" < "vote"."organisateur_id"
+
+Ref:"vote"."id" < "vote_option"."vote_id" [delete: cascade]
+
+Ref:"vote"."id" < "emargement"."vote_id" [delete: cascade]
+
+Ref:"personne"."id" < "emargement"."personne_id"

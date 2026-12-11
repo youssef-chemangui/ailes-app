@@ -1,0 +1,42 @@
+erDiagram
+  personne {
+    SERIAL id PK
+    VARCHAR prenom
+    VARCHAR nom
+    VARCHAR email UK
+    VARCHAR mot_de_passe
+    VARCHAR role
+    DATE fin_adhesion
+  }
+  demande_adhesion {
+    SERIAL id PK
+    VARCHAR prenom
+    VARCHAR nom
+    VARCHAR email
+    DATE date_naissance
+    VARCHAR statut
+    VARCHAR etat
+    VARCHAR motif_refus
+    TIMESTAMP recue_le
+    INT traitee_par FK
+    INT personne_id FK
+  }
+  piece_justificative {
+    SERIAL id PK
+    INT demande_id FK
+    VARCHAR nature
+    INT verifiee_par FK
+    TIMESTAMP deposee_le
+  }
+  paiement {
+    SERIAL id PK
+    INT personne_id FK
+    INT montant_centimes
+    VARCHAR moyen
+    DATE paye_le
+  }
+  personne |o--o{ demande_adhesion : "traitee_par"
+  personne |o--o{ demande_adhesion : "personne_id"
+  demande_adhesion ||--o{ piece_justificative : "demande_id"
+  personne |o--o{ piece_justificative : "verifiee_par"
+  personne ||--o{ paiement : "personne_id"

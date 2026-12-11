@@ -1,0 +1,181 @@
+// AILES : schéma de la base simplifiée (générée depuis schema.sql)
+// À coller sur https://dbdiagram.io/d
+
+Table "personne" {
+  "id" SERIAL [pk, increment]
+  "prenom" VARCHAR(80) [not null]
+  "nom" VARCHAR(80) [not null]
+  "email" VARCHAR(254) [unique, not null]
+  "mot_de_passe" VARCHAR(100) [not null]
+  "role" VARCHAR(20) [not null]
+  "fin_adhesion" DATE
+}
+
+Table "demande_adhesion" {
+  "id" SERIAL [pk, increment]
+  "prenom" VARCHAR(80) [not null]
+  "nom" VARCHAR(80) [not null]
+  "email" VARCHAR(254) [not null]
+  "date_naissance" DATE [not null]
+  "statut" VARCHAR(20) [not null]
+  "etat" VARCHAR(20) [not null, default: 'en_attente']
+  "motif_refus" VARCHAR(300)
+  "recue_le" TIMESTAMP [not null, default: `now()`]
+  "traitee_par" INT
+  "personne_id" INT
+}
+
+Table "piece_justificative" {
+  "id" SERIAL [pk, increment]
+  "demande_id" INT [not null]
+  "nature" VARCHAR(60) [not null]
+  "verifiee_par" INT
+  "deposee_le" TIMESTAMP [not null, default: `now()`]
+}
+
+Table "paiement" {
+  "id" SERIAL [pk, increment]
+  "personne_id" INT [not null]
+  "montant_centimes" INT [not null]
+  "moyen" VARCHAR(20) [not null]
+  "paye_le" DATE [not null, default: `current_date`]
+}
+
+Table "groupe" {
+  "id" SERIAL [pk, increment]
+  "nom" VARCHAR(100) [unique, not null]
+  "responsable_id" INT [not null]
+}
+
+Table "membre_groupe" {
+  "groupe_id" INT [not null]
+  "personne_id" INT [not null]
+
+  Indexes {
+    (groupe_id, personne_id) [pk]
+  }
+}
+
+Table "evenement" {
+  "id" SERIAL [pk, increment]
+  "titre" VARCHAR(150) [not null]
+  "type" VARCHAR(20) [not null]
+  "debut" TIMESTAMP [not null]
+  "fin" TIMESTAMP [not null]
+  "lieu" VARCHAR(200)
+  "lien_visio" VARCHAR(300)
+  "visibilite" VARCHAR(20) [not null]
+  "groupe_id" INT
+  "places" INT
+  "organisateur_id" INT [not null]
+  "limite_desistement" TIMESTAMP [not null]
+  "motif_annulation" VARCHAR(300)
+}
+
+Table "inscription" {
+  "evenement_id" INT [not null]
+  "personne_id" INT [not null]
+  "inscrit_le" TIMESTAMP [not null, default: `now()`]
+
+  Indexes {
+    (evenement_id, personne_id) [pk]
+  }
+}
+
+Table "document" {
+  "id" SERIAL [pk, increment]
+  "titre" VARCHAR(150) [not null]
+  "auteur_id" INT [not null]
+  "portee" VARCHAR(20) [not null]
+  "groupe_id" INT
+  "taille_octets" INT [not null]
+  "officiel" VARCHAR(10) [not null, default: 'non']
+  "motif_refus" VARCHAR(300)
+  "valide_par" INT
+}
+
+Table "feuille" {
+  "id" SERIAL [pk, increment]
+  "groupe_id" INT [not null]
+  "titre" VARCHAR(150) [not null]
+  "contenu" TEXT [not null, default: '']
+}
+
+Table "vote" {
+  "id" SERIAL [pk, increment]
+  "titre" VARCHAR(120) [not null]
+  "type" VARCHAR(12) [not null]
+  "portee" VARCHAR(10) [not null]
+  "groupe_id" INT
+  "feuille_id" INT
+  "organisateur_id" INT [not null]
+  "etat" VARCHAR(12) [not null, default: 'preparation']
+  "tour" INT [not null, default: 1]
+  "fin" TIMESTAMP
+  "inscrits" INT [not null, default: 0]
+  "resultat" VARCHAR(300)
+}
+
+Table "vote_option" {
+  "vote_id" INT [not null]
+  "libelle" VARCHAR(100) [not null]
+  "voix" INT [not null, default: 0]
+
+  Indexes {
+    (vote_id, libelle) [pk]
+  }
+}
+
+Table "emargement" {
+  "vote_id" INT [not null]
+  "tour" INT [not null]
+  "personne_id" INT [not null]
+
+  Indexes {
+    (vote_id, tour, personne_id) [pk]
+  }
+}
+
+Ref:"personne"."id" < "demande_adhesion"."traitee_par"
+
+Ref:"personne"."id" < "demande_adhesion"."personne_id"
+
+Ref:"demande_adhesion"."id" < "piece_justificative"."demande_id" [delete: cascade]
+
+Ref:"personne"."id" < "piece_justificative"."verifiee_par"
+
+Ref:"personne"."id" < "paiement"."personne_id"
+
+Ref:"personne"."id" < "groupe"."responsable_id"
+
+Ref:"groupe"."id" < "membre_groupe"."groupe_id" [delete: cascade]
+
+Ref:"personne"."id" < "membre_groupe"."personne_id" [delete: cascade]
+
+Ref:"groupe"."id" < "evenement"."groupe_id"
+
+Ref:"personne"."id" < "evenement"."organisateur_id"
+
+Ref:"evenement"."id" < "inscription"."evenement_id" [delete: cascade]
+
+Ref:"personne"."id" < "inscription"."personne_id" [delete: cascade]
+
+Ref:"personne"."id" < "document"."auteur_id"
+
+Ref:"groupe"."id" < "document"."groupe_id"
+
+Ref:"personne"."id" < "document"."valide_par"
+
+Ref:"groupe"."id" < "feuille"."groupe_id" [delete: cascade]
+
+Ref:"groupe"."id" < "vote"."groupe_id" [delete: cascade]
+
+Ref:"feuille"."id" < "vote"."feuille_id" [delete: set null]
+
+Ref:"personne"."id" < "vote"."organisateur_id"
+
+Ref:"vote"."id" < "vote_option"."vote_id" [delete: cascade]
+
+Ref:"vote"."id" < "emargement"."vote_id" [delete: cascade]
+
+Ref:"personne"."id" < "emargement"."personne_id"

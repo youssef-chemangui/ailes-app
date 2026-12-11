@@ -1,0 +1,52 @@
+// AILES, base simplifiée : Adhésion vérifiée par le bureau et cotisations
+// À coller sur https://dbdiagram.io/d
+
+Table "personne" {
+  "id" SERIAL [pk, increment]
+  "prenom" VARCHAR(80) [not null]
+  "nom" VARCHAR(80) [not null]
+  "email" VARCHAR(254) [unique, not null]
+  "mot_de_passe" VARCHAR(100) [not null]
+  "role" VARCHAR(20) [not null]
+  "fin_adhesion" DATE
+}
+
+Table "demande_adhesion" {
+  "id" SERIAL [pk, increment]
+  "prenom" VARCHAR(80) [not null]
+  "nom" VARCHAR(80) [not null]
+  "email" VARCHAR(254) [not null]
+  "date_naissance" DATE [not null]
+  "statut" VARCHAR(20) [not null]
+  "etat" VARCHAR(20) [not null, default: 'en_attente']
+  "motif_refus" VARCHAR(300)
+  "recue_le" TIMESTAMP [not null, default: `now()`]
+  "traitee_par" INT
+  "personne_id" INT
+}
+
+Table "piece_justificative" {
+  "id" SERIAL [pk, increment]
+  "demande_id" INT [not null]
+  "nature" VARCHAR(60) [not null]
+  "verifiee_par" INT
+  "deposee_le" TIMESTAMP [not null, default: `now()`]
+}
+
+Table "paiement" {
+  "id" SERIAL [pk, increment]
+  "personne_id" INT [not null]
+  "montant_centimes" INT [not null]
+  "moyen" VARCHAR(20) [not null]
+  "paye_le" DATE [not null, default: `current_date`]
+}
+
+Ref:"personne"."id" < "demande_adhesion"."traitee_par"
+
+Ref:"personne"."id" < "demande_adhesion"."personne_id"
+
+Ref:"demande_adhesion"."id" < "piece_justificative"."demande_id" [delete: cascade]
+
+Ref:"personne"."id" < "piece_justificative"."verifiee_par"
+
+Ref:"personne"."id" < "paiement"."personne_id"

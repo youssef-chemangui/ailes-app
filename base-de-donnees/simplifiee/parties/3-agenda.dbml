@@ -1,0 +1,54 @@
+// AILES, base simplifiée : Agenda
+// À coller sur https://dbdiagram.io/d
+
+Table "personne" {
+  "id" SERIAL [pk, increment]
+  "prenom" VARCHAR(80) [not null]
+  "nom" VARCHAR(80) [not null]
+  "email" VARCHAR(254) [unique, not null]
+  "mot_de_passe" VARCHAR(100) [not null]
+  "role" VARCHAR(20) [not null]
+  "fin_adhesion" DATE
+}
+
+Table "groupe" {
+  "id" SERIAL [pk, increment]
+  "nom" VARCHAR(100) [unique, not null]
+  "responsable_id" INT [not null]
+}
+
+Table "evenement" {
+  "id" SERIAL [pk, increment]
+  "titre" VARCHAR(150) [not null]
+  "type" VARCHAR(20) [not null]
+  "debut" TIMESTAMP [not null]
+  "fin" TIMESTAMP [not null]
+  "lieu" VARCHAR(200)
+  "lien_visio" VARCHAR(300)
+  "visibilite" VARCHAR(20) [not null]
+  "groupe_id" INT
+  "places" INT
+  "organisateur_id" INT [not null]
+  "limite_desistement" TIMESTAMP [not null]
+  "motif_annulation" VARCHAR(300)
+}
+
+Table "inscription" {
+  "evenement_id" INT [not null]
+  "personne_id" INT [not null]
+  "inscrit_le" TIMESTAMP [not null, default: `now()`]
+
+  Indexes {
+    (evenement_id, personne_id) [pk]
+  }
+}
+
+Ref:"personne"."id" < "groupe"."responsable_id"
+
+Ref:"groupe"."id" < "evenement"."groupe_id"
+
+Ref:"personne"."id" < "evenement"."organisateur_id"
+
+Ref:"evenement"."id" < "inscription"."evenement_id" [delete: cascade]
+
+Ref:"personne"."id" < "inscription"."personne_id" [delete: cascade]

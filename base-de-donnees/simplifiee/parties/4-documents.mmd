@@ -1,0 +1,30 @@
+erDiagram
+  personne {
+    SERIAL id PK
+    VARCHAR prenom
+    VARCHAR nom
+    VARCHAR email UK
+    VARCHAR mot_de_passe
+    VARCHAR role
+    DATE fin_adhesion
+  }
+  groupe {
+    SERIAL id PK
+    VARCHAR nom UK
+    INT responsable_id FK
+  }
+  document {
+    SERIAL id PK
+    VARCHAR titre
+    INT auteur_id FK
+    VARCHAR portee
+    INT groupe_id FK
+    INT taille_octets
+    VARCHAR officiel
+    VARCHAR motif_refus
+    INT valide_par FK
+  }
+  personne ||--o{ groupe : "responsable_id"
+  personne ||--o{ document : "auteur_id"
+  groupe |o--o{ document : "groupe_id"
+  personne |o--o{ document : "valide_par"

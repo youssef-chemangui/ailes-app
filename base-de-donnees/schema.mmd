@@ -1,0 +1,252 @@
+erDiagram
+  personne {
+    UUID id PK
+    VARCHAR prenom
+    VARCHAR nom
+    VARCHAR email UK
+    VARCHAR mot_de_passe_hash
+    DATE date_naissance
+    role_personne role
+    statut_tarif statut
+    formule formule
+    DATE fin_adhesion
+    BOOLEAN a2f_active
+    VARCHAR email_representant
+    TIMESTAMPTZ cree_le
+    TIMESTAMPTZ parti_le
+  }
+  code_a2f {
+    BIGSERIAL id PK
+    UUID personne_id FK
+    VARCHAR code_hash
+    TIMESTAMPTZ expire_le
+    SMALLINT tentatives
+    BOOLEAN utilise
+  }
+  demande_adhesion {
+    UUID id PK
+    VARCHAR prenom
+    VARCHAR nom
+    VARCHAR email
+    BOOLEAN email_confirme
+    DATE date_naissance
+    statut_tarif statut
+    formule formule
+    VARCHAR email_representant
+    etat_demande etat
+    TEXT motif_refus
+    TIMESTAMPTZ recue_le
+    UUID traitee_par FK
+    TIMESTAMPTZ traitee_le
+    UUID personne_id FK
+  }
+  candidature_formateur {
+    UUID id PK
+    UUID personne_id FK
+    BOOLEAN benevole
+    etat_demande etat
+    TEXT motif_refus
+    TIMESTAMPTZ deposee_le
+    UUID traitee_par FK
+  }
+  piece_justificative {
+    UUID id PK
+    UUID demande_id FK
+    UUID candidature_id FK
+    VARCHAR nature
+    VARCHAR cle_stockage
+    BOOLEAN verifiee
+    TIMESTAMPTZ deposee_le
+    TIMESTAMPTZ supprimee_le
+  }
+  tarif {
+    statut_tarif statut PK
+    formule formule PK
+    INTEGER montant_centimes
+  }
+  paiement {
+    UUID id PK
+    UUID personne_id FK
+    moyen_paiement moyen
+    INTEGER montant_centimes
+    TIMESTAMPTZ paye_le
+    DATE periode_debut
+    DATE periode_fin
+    VARCHAR ref_helloasso UK
+    UUID saisi_par FK
+  }
+  groupe {
+    UUID id PK
+    VARCHAR nom UK
+    TEXT objectif
+    UUID responsable_id FK
+    TIMESTAMPTZ cree_le
+  }
+  membre_groupe {
+    UUID groupe_id PK, FK
+    UUID personne_id PK, FK
+    BOOLEAN accepte
+    TIMESTAMPTZ depuis
+  }
+  demande_groupe {
+    UUID id PK
+    VARCHAR nom
+    TEXT objectif
+    UUID demandeur_id FK
+    etat_demande etat
+    TEXT motif_refus
+    UUID groupe_id FK
+  }
+  message {
+    BIGSERIAL id PK
+    UUID groupe_id FK
+    UUID auteur_id FK
+    TEXT texte
+    TIMESTAMPTZ envoye_le
+    BOOLEAN masque
+  }
+  signalement {
+    BIGINT message_id PK, FK
+    UUID personne_id PK, FK
+    TIMESTAMPTZ signale_le
+  }
+  proposition {
+    UUID id PK
+    UUID groupe_id FK
+    VARCHAR titre
+    etat_proposition etat
+    BYTEA etat_yjs
+    TEXT texte_html
+    SMALLINT egalites
+    BOOLEAN decision_responsable
+    UUID cree_par FK
+    TIMESTAMPTZ cree_le
+  }
+  scrutin {
+    UUID id PK
+    UUID proposition_id FK
+    SMALLINT tour
+    TIMESTAMPTZ ouvert_le
+    TIMESTAMPTZ fin
+    SMALLINT nb_membres
+    SMALLINT pour
+    SMALLINT contre
+    issue_scrutin issue
+  }
+  emargement {
+    UUID scrutin_id PK, FK
+    UUID personne_id PK, FK
+    TIMESTAMPTZ vote_le
+  }
+  document {
+    UUID id PK
+    VARCHAR titre
+    type_document type
+    format_fichier format
+    UUID auteur_id FK
+    BIGINT taille_octets
+    CHAR sha256
+    VARCHAR cle_stockage UK
+    portee portee
+    UUID groupe_id FK
+    UUID cours_id FK
+    etat_officiel officiel
+    TEXT motif_refus
+    UUID valide_par FK
+    TIMESTAMPTZ depose_le
+  }
+  mot_cle {
+    SMALLSERIAL id PK
+    VARCHAR libelle UK
+  }
+  document_mot_cle {
+    UUID document_id PK, FK
+    SMALLINT mot_cle_id PK, FK
+  }
+  evenement {
+    UUID id PK
+    VARCHAR titre
+    type_evenement type
+    TEXT description
+    TIMESTAMPTZ debut
+    TIMESTAMPTZ fin
+    BOOLEAN presentiel
+    VARCHAR lieu
+    VARCHAR lien_visio
+    visibilite visibilite
+    UUID groupe_id FK
+    INTEGER places
+    UUID organisateur_id FK
+    TIMESTAMPTZ limite_desistement
+    TEXT motif_annulation
+  }
+  inscription {
+    UUID evenement_id PK, FK
+    UUID personne_id PK, FK
+    TIMESTAMPTZ inscrit_le
+  }
+  notification {
+    BIGSERIAL id PK
+    UUID personne_id FK
+    VARCHAR titre
+    VARCHAR lien
+    BOOLEAN lue
+    TIMESTAMPTZ cree_le
+  }
+  abonnement_push {
+    BIGSERIAL id PK
+    UUID personne_id FK
+    VARCHAR endpoint UK
+    VARCHAR cle_p256dh
+    VARCHAR cle_auth
+  }
+  configuration {
+    VARCHAR cle PK
+    JSONB valeur
+    UUID modifie_par FK
+    TIMESTAMPTZ modifie_le
+  }
+  journal {
+    BIGSERIAL id PK
+    TIMESTAMPTZ le
+    UUID personne_id FK
+    TEXT action
+    categorie_journal categorie
+  }
+  personne ||--o{ code_a2f : "personne_id"
+  personne |o--o{ demande_adhesion : "traitee_par"
+  personne |o--o{ demande_adhesion : "personne_id"
+  personne ||--o{ candidature_formateur : "personne_id"
+  personne |o--o{ candidature_formateur : "traitee_par"
+  demande_adhesion |o--o{ piece_justificative : "demande_id"
+  candidature_formateur |o--o{ piece_justificative : "candidature_id"
+  personne ||--o{ paiement : "personne_id"
+  personne |o--o{ paiement : "saisi_par"
+  personne ||--o{ groupe : "responsable_id"
+  groupe ||--o{ membre_groupe : "groupe_id"
+  personne ||--o{ membre_groupe : "personne_id"
+  personne ||--o{ demande_groupe : "demandeur_id"
+  groupe |o--o{ demande_groupe : "groupe_id"
+  groupe ||--o{ message : "groupe_id"
+  personne ||--o{ message : "auteur_id"
+  message ||--o{ signalement : "message_id"
+  personne ||--o{ signalement : "personne_id"
+  groupe ||--o{ proposition : "groupe_id"
+  personne ||--o{ proposition : "cree_par"
+  proposition ||--o{ scrutin : "proposition_id"
+  scrutin ||--o{ emargement : "scrutin_id"
+  personne ||--o{ emargement : "personne_id"
+  personne ||--o{ document : "auteur_id"
+  groupe |o--o{ document : "groupe_id"
+  document |o--o{ document : "cours_id"
+  personne |o--o{ document : "valide_par"
+  document ||--o{ document_mot_cle : "document_id"
+  mot_cle ||--o{ document_mot_cle : "mot_cle_id"
+  groupe |o--o{ evenement : "groupe_id"
+  personne ||--o{ evenement : "organisateur_id"
+  evenement ||--o{ inscription : "evenement_id"
+  personne ||--o{ inscription : "personne_id"
+  personne ||--o{ notification : "personne_id"
+  personne ||--o{ abonnement_push : "personne_id"
+  personne |o--o{ configuration : "modifie_par"
+  personne |o--o{ journal : "personne_id"

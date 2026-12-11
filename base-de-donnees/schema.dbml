@@ -1,0 +1,434 @@
+// AILES : schéma de la base (généré depuis backend/src/main/resources/db/migration/V1__schema_initial.sql)
+// À coller sur https://dbdiagram.io/d
+
+Enum "role_personne" {
+  "adherent"
+  "formateur"
+  "admin"
+  "superadmin"
+}
+
+Enum "statut_tarif" {
+  "plein"
+  "etudiant"
+  "demandeur"
+  "enfant"
+  "formateur"
+}
+
+Enum "formule" {
+  "mensuelle"
+  "annuelle"
+}
+
+Enum "etat_demande" {
+  "en_attente"
+  "acceptee"
+  "refusee"
+}
+
+Enum "moyen_paiement" {
+  "helloasso"
+  "cheque"
+  "especes"
+}
+
+Enum "type_document" {
+  "cours_exemple"
+  "exercice_rendu"
+  "correction"
+  "document_association"
+}
+
+Enum "format_fichier" {
+  "pdf"
+  "zip"
+}
+
+Enum "portee" {
+  "tous"
+  "bureau"
+  "groupe"
+}
+
+Enum "etat_officiel" {
+  "non"
+  "soumis"
+  "valide"
+  "refuse"
+}
+
+Enum "etat_proposition" {
+  "brouillon"
+  "en_discussion"
+  "en_vote"
+  "validee"
+  "rejetee"
+}
+
+Enum "issue_scrutin" {
+  "validee"
+  "rejetee"
+  "quorum_non_atteint"
+  "egalite"
+}
+
+Enum "type_evenement" {
+  "ag"
+  "repas"
+  "animation"
+  "action"
+}
+
+Enum "visibilite" {
+  "public"
+  "adherents"
+  "groupe"
+}
+
+Enum "categorie_journal" {
+  "configuration"
+  "validation"
+  "securite"
+  "rgpd"
+}
+
+Table "personne" {
+  "id" UUID [pk, default: `gen_random_uuid()`]
+  "prenom" VARCHAR(80) [not null]
+  "nom" VARCHAR(80) [not null]
+  "email" VARCHAR(254) [unique, not null]
+  "mot_de_passe_hash" VARCHAR(100) [not null]
+  "date_naissance" DATE [not null]
+  "role" role_personne [not null, default: 'adherent']
+  "statut" statut_tarif [not null]
+  "formule" formule [not null]
+  "fin_adhesion" DATE
+  "a2f_active" BOOLEAN [not null, default: FALSE]
+  "email_representant" VARCHAR(254)
+  "cree_le" TIMESTAMPTZ [not null, default: `now()`]
+  "parti_le" TIMESTAMPTZ
+}
+
+Table "code_a2f" {
+  "id" BIGSERIAL [pk, increment]
+  "personne_id" UUID [not null]
+  "code_hash" VARCHAR(100) [not null]
+  "expire_le" TIMESTAMPTZ [not null]
+  "tentatives" SMALLINT [not null, default: 0]
+  "utilise" BOOLEAN [not null, default: FALSE]
+}
+
+Table "demande_adhesion" {
+  "id" UUID [pk, default: `gen_random_uuid()`]
+  "prenom" VARCHAR(80) [not null]
+  "nom" VARCHAR(80) [not null]
+  "email" VARCHAR(254) [not null]
+  "email_confirme" BOOLEAN [not null, default: FALSE]
+  "date_naissance" DATE [not null]
+  "statut" statut_tarif [not null]
+  "formule" formule [not null]
+  "email_representant" VARCHAR(254)
+  "etat" etat_demande [not null, default: 'en_attente']
+  "motif_refus" TEXT
+  "recue_le" TIMESTAMPTZ [not null, default: `now()`]
+  "traitee_par" UUID
+  "traitee_le" TIMESTAMPTZ
+  "personne_id" UUID
+}
+
+Table "candidature_formateur" {
+  "id" UUID [pk, default: `gen_random_uuid()`]
+  "personne_id" UUID [not null]
+  "benevole" BOOLEAN [not null]
+  "etat" etat_demande [not null, default: 'en_attente']
+  "motif_refus" TEXT
+  "deposee_le" TIMESTAMPTZ [not null, default: `now()`]
+  "traitee_par" UUID
+}
+
+Table "piece_justificative" {
+  "id" UUID [pk, default: `gen_random_uuid()`]
+  "demande_id" UUID
+  "candidature_id" UUID
+  "nature" VARCHAR(60) [not null]
+  "cle_stockage" VARCHAR(300)
+  "verifiee" BOOLEAN [not null, default: FALSE]
+  "deposee_le" TIMESTAMPTZ [not null, default: `now()`]
+  "supprimee_le" TIMESTAMPTZ
+}
+
+Table "tarif" {
+  "statut" statut_tarif [not null]
+  "formule" formule [not null]
+  "montant_centimes" INTEGER [not null]
+
+  Indexes {
+    (statut, formule) [pk]
+  }
+}
+
+Table "paiement" {
+  "id" UUID [pk, default: `gen_random_uuid()`]
+  "personne_id" UUID [not null]
+  "moyen" moyen_paiement [not null]
+  "montant_centimes" INTEGER [not null]
+  "paye_le" TIMESTAMPTZ [not null, default: `now()`]
+  "periode_debut" DATE [not null]
+  "periode_fin" DATE [not null]
+  "ref_helloasso" VARCHAR(100) [unique]
+  "saisi_par" UUID
+}
+
+Table "groupe" {
+  "id" UUID [pk, default: `gen_random_uuid()`]
+  "nom" VARCHAR(100) [unique, not null]
+  "objectif" TEXT [not null]
+  "responsable_id" UUID [not null]
+  "cree_le" TIMESTAMPTZ [not null, default: `now()`]
+}
+
+Table "membre_groupe" {
+  "groupe_id" UUID [not null]
+  "personne_id" UUID [not null]
+  "accepte" BOOLEAN [not null, default: FALSE]
+  "depuis" TIMESTAMPTZ [not null, default: `now()`]
+
+  Indexes {
+    (groupe_id, personne_id) [pk]
+  }
+}
+
+Table "demande_groupe" {
+  "id" UUID [pk, default: `gen_random_uuid()`]
+  "nom" VARCHAR(100) [not null]
+  "objectif" TEXT [not null]
+  "demandeur_id" UUID [not null]
+  "etat" etat_demande [not null, default: 'en_attente']
+  "motif_refus" TEXT
+  "groupe_id" UUID
+}
+
+Table "message" {
+  "id" BIGSERIAL [pk, increment]
+  "groupe_id" UUID [not null]
+  "auteur_id" UUID [not null]
+  "texte" TEXT [not null]
+  "envoye_le" TIMESTAMPTZ [not null, default: `now()`]
+  "masque" BOOLEAN [not null, default: FALSE]
+}
+
+Table "signalement" {
+  "message_id" BIGINT [not null]
+  "personne_id" UUID [not null]
+  "signale_le" TIMESTAMPTZ [not null, default: `now()`]
+
+  Indexes {
+    (message_id, personne_id) [pk]
+  }
+}
+
+Table "proposition" {
+  "id" UUID [pk, default: `gen_random_uuid()`]
+  "groupe_id" UUID [not null]
+  "titre" VARCHAR(150) [not null]
+  "etat" etat_proposition [not null, default: 'brouillon']
+  "etat_yjs" BYTEA
+  "texte_html" TEXT
+  "egalites" SMALLINT [not null, default: 0]
+  "decision_responsable" BOOLEAN
+  "cree_par" UUID [not null]
+  "cree_le" TIMESTAMPTZ [not null, default: `now()`]
+}
+
+Table "scrutin" {
+  "id" UUID [pk, default: `gen_random_uuid()`]
+  "proposition_id" UUID [not null]
+  "tour" SMALLINT [not null]
+  "ouvert_le" TIMESTAMPTZ [not null, default: `now()`]
+  "fin" TIMESTAMPTZ [not null]
+  "nb_membres" SMALLINT [not null]
+  "pour" SMALLINT [not null, default: 0]
+  "contre" SMALLINT [not null, default: 0]
+  "issue" issue_scrutin
+
+  Indexes {
+    (proposition_id, tour) [unique]
+  }
+}
+
+Table "emargement" {
+  "scrutin_id" UUID [not null]
+  "personne_id" UUID [not null]
+  "vote_le" TIMESTAMPTZ [not null, default: `now()`]
+
+  Indexes {
+    (scrutin_id, personne_id) [pk]
+  }
+}
+
+Table "document" {
+  "id" UUID [pk, default: `gen_random_uuid()`]
+  "titre" VARCHAR(150) [not null]
+  "type" type_document [not null]
+  "format" format_fichier [not null]
+  "auteur_id" UUID [not null]
+  "taille_octets" BIGINT [not null]
+  "sha256" "CHAR (64)" [not null]
+  "cle_stockage" VARCHAR(300) [unique, not null]
+  "portee" portee [not null]
+  "groupe_id" UUID
+  "cours_id" UUID
+  "officiel" etat_officiel [not null, default: 'non']
+  "motif_refus" TEXT
+  "valide_par" UUID
+  "depose_le" TIMESTAMPTZ [not null, default: `now()`]
+}
+
+Table "mot_cle" {
+  "id" SMALLSERIAL [pk, increment]
+  "libelle" VARCHAR(40) [unique, not null]
+}
+
+Table "document_mot_cle" {
+  "document_id" UUID [not null]
+  "mot_cle_id" SMALLINT [not null]
+
+  Indexes {
+    (document_id, mot_cle_id) [pk]
+  }
+}
+
+Table "evenement" {
+  "id" UUID [pk, default: `gen_random_uuid()`]
+  "titre" VARCHAR(150) [not null]
+  "type" type_evenement [not null]
+  "description" TEXT
+  "debut" TIMESTAMPTZ [not null]
+  "fin" TIMESTAMPTZ [not null]
+  "presentiel" BOOLEAN [not null]
+  "lieu" VARCHAR(200)
+  "lien_visio" VARCHAR(300)
+  "visibilite" visibilite [not null]
+  "groupe_id" UUID
+  "places" INTEGER
+  "organisateur_id" UUID [not null]
+  "limite_desistement" TIMESTAMPTZ [not null]
+  "motif_annulation" TEXT
+}
+
+Table "inscription" {
+  "evenement_id" UUID [not null]
+  "personne_id" UUID [not null]
+  "inscrit_le" TIMESTAMPTZ [not null, default: `now()`]
+
+  Indexes {
+    (evenement_id, personne_id) [pk]
+  }
+}
+
+Table "notification" {
+  "id" BIGSERIAL [pk, increment]
+  "personne_id" UUID [not null]
+  "titre" VARCHAR(150) [not null]
+  "lien" VARCHAR(300)
+  "lue" BOOLEAN [not null, default: FALSE]
+  "cree_le" TIMESTAMPTZ [not null, default: `now()`]
+}
+
+Table "abonnement_push" {
+  "id" BIGSERIAL [pk, increment]
+  "personne_id" UUID [not null]
+  "endpoint" VARCHAR(500) [unique, not null]
+  "cle_p256dh" VARCHAR(200) [not null]
+  "cle_auth" VARCHAR(100) [not null]
+}
+
+Table "configuration" {
+  "cle" VARCHAR(60) [pk]
+  "valeur" JSONB [not null]
+  "modifie_par" UUID
+  "modifie_le" TIMESTAMPTZ [not null, default: `now()`]
+}
+
+Table "journal" {
+  "id" BIGSERIAL [pk, increment]
+  "le" TIMESTAMPTZ [not null, default: `now()`]
+  "personne_id" UUID
+  "action" TEXT [not null]
+  "categorie" categorie_journal [not null]
+}
+
+Ref:"personne"."id" < "code_a2f"."personne_id" [delete: cascade]
+
+Ref:"personne"."id" < "demande_adhesion"."traitee_par"
+
+Ref:"personne"."id" < "demande_adhesion"."personne_id"
+
+Ref:"personne"."id" < "candidature_formateur"."personne_id"
+
+Ref:"personne"."id" < "candidature_formateur"."traitee_par"
+
+Ref:"demande_adhesion"."id" < "piece_justificative"."demande_id" [delete: cascade]
+
+Ref:"candidature_formateur"."id" < "piece_justificative"."candidature_id" [delete: cascade]
+
+Ref:"personne"."id" < "paiement"."personne_id"
+
+Ref:"personne"."id" < "paiement"."saisi_par"
+
+Ref:"personne"."id" < "groupe"."responsable_id"
+
+Ref:"groupe"."id" < "membre_groupe"."groupe_id" [delete: cascade]
+
+Ref:"personne"."id" < "membre_groupe"."personne_id" [delete: cascade]
+
+Ref:"personne"."id" < "demande_groupe"."demandeur_id"
+
+Ref:"groupe"."id" < "demande_groupe"."groupe_id"
+
+Ref:"groupe"."id" < "message"."groupe_id" [delete: cascade]
+
+Ref:"personne"."id" < "message"."auteur_id"
+
+Ref:"message"."id" < "signalement"."message_id" [delete: cascade]
+
+Ref:"personne"."id" < "signalement"."personne_id"
+
+Ref:"groupe"."id" < "proposition"."groupe_id" [delete: cascade]
+
+Ref:"personne"."id" < "proposition"."cree_par"
+
+Ref:"proposition"."id" < "scrutin"."proposition_id" [delete: cascade]
+
+Ref:"scrutin"."id" < "emargement"."scrutin_id" [delete: cascade]
+
+Ref:"personne"."id" < "emargement"."personne_id"
+
+Ref:"personne"."id" < "document"."auteur_id"
+
+Ref:"groupe"."id" < "document"."groupe_id" [delete: cascade]
+
+Ref:"document"."id" < "document"."cours_id" [delete: cascade]
+
+Ref:"personne"."id" < "document"."valide_par"
+
+Ref:"document"."id" < "document_mot_cle"."document_id" [delete: cascade]
+
+Ref:"mot_cle"."id" < "document_mot_cle"."mot_cle_id"
+
+Ref:"groupe"."id" < "evenement"."groupe_id" [delete: cascade]
+
+Ref:"personne"."id" < "evenement"."organisateur_id"
+
+Ref:"evenement"."id" < "inscription"."evenement_id" [delete: cascade]
+
+Ref:"personne"."id" < "inscription"."personne_id" [delete: cascade]
+
+Ref:"personne"."id" < "notification"."personne_id" [delete: cascade]
+
+Ref:"personne"."id" < "abonnement_push"."personne_id" [delete: cascade]
+
+Ref:"personne"."id" < "configuration"."modifie_par"
+
+Ref:"personne"."id" < "journal"."personne_id"
