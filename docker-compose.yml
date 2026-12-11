@@ -1,0 +1,49 @@
+# Poste du développeur : docker compose up -d
+# PostgreSQL sur le port 5432, backend sur le port 8080 (profil demo : comptes de démonstration).
+# Les e-mails envoyés par le backend arrivent dans Mailpit : http://localhost:8025 (aucun n'est vraiment envoyé).
+services:
+  bd:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ailes
+      POSTGRES_USER: ailes
+      POSTGRES_PASSWORD: ailes
+    ports: ["5432:5432"]
+    volumes: [bd:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ailes -d ailes"]
+      interval: 2s
+      retries: 30
+
+  backend:
+    build: ./backend
+    depends_on:
+      bd: { condition: service_healthy }
+    environment:
+      BD_URL: jdbc:postgresql://bd:5432/ailes?stringtype=unspecified
+      SPRING_PROFILES_ACTIVE: demo
+      AILES_FICHIERS: /donnees/fichiers
+      # HelloAsso (facultatif) : mettre la clé dans un fichier .env à côté de ce fichier, jamais dans git.
+      HELLOASSO_CLIENT_ID: ${HELLOASSO_CLIENT_ID:-}
+      HELLOASSO_CLIENT_SECRET: ${HELLOASSO_CLIENT_SECRET:-}
+      HELLOASSO_ORGANISATION: ${HELLOASSO_ORGANISATION:-}
+      HELLOASSO_SANDBOX: ${HELLOASSO_SANDBOX:-true}
+      ADRESSE_PUBLIQUE: ${ADRESSE_PUBLIQUE:-http://localhost:5173}
+      # E-mails : Mailpit par défaut ; pour de vrais envois, les réglages SMTP de Brevo dans le .env.
+      SPRING_MAIL_HOST: ${SPRING_MAIL_HOST:-courriel}
+      SPRING_MAIL_PORT: ${SPRING_MAIL_PORT:-1025}
+      SPRING_MAIL_USERNAME: ${SPRING_MAIL_USERNAME:-}
+      SPRING_MAIL_PASSWORD: ${SPRING_MAIL_PASSWORD:-}
+      MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-false}
+      MAIL_SMTP_STARTTLS: ${MAIL_SMTP_STARTTLS:-false}
+      AILES_EXPEDITEUR: ${AILES_EXPEDITEUR:-ne-pas-repondre@ailes.fr}
+    ports: ["8080:8080"]
+    volumes: [fichiers:/donnees]
+
+  courriel:
+    image: axllent/mailpit
+    ports: ["8025:8025"]   # boîte de réception de test
+
+volumes:
+  bd:
+  fichiers:

@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Formateur — Ressources — AILES</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'tint-sage': '#E8EDE4',
+        'tint-sand': '#EFE2D1',
+        'tint-lavender': '#E6E8F4',
+        'success': '#1C4233',
+        'light-primary': '#022C1E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C4233',
+        'light-on-primary-container': '#86AE9B',
+        'light-secondary': '#58641E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEA95',
+        'light-on-secondary-container': '#5E6A24',
+        'light-tertiary': '#3E1B1A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#58302E',
+        'light-on-tertiary-container': '#CF9894',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9F7',
+        'light-on-background': '#1A1C1B',
+        'light-surface': '#F9F9F7',
+        'light-surface-dim': '#DADAD7',
+        'light-surface-bright': '#F9F9F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F1',
+        'light-surface-container': '#EEEEEB',
+        'light-surface-container-high': '#E8E8E5',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#1A1C1B',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717974',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#2F312F',
+        'light-inverse-on-surface': '#F1F1EE',
+        'light-inverse-primary': '#A7D0BB',
+        'dark-primary': '#A7D0BB',
+        'dark-on-primary': '#103729',
+        'dark-primary-container': '#1C4233',
+        'dark-on-primary-container': '#86AE9B',
+        'dark-secondary': '#BFCE7C',
+        'dark-on-secondary': '#2B3400',
+        'dark-secondary-container': '#404C06',
+        'dark-on-secondary-container': '#AEBC6D',
+        'dark-tertiary': '#F3B8B4',
+        'dark-on-tertiary': '#4B2624',
+        'dark-tertiary-container': '#58302E',
+        'dark-on-tertiary-container': '#CF9894',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E2E3E0',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383A38',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#1A1C1B',
+        'dark-surface-container': '#1E201F',
+        'dark-surface-container-high': '#282A29',
+        'dark-surface-container-highest': '#333533',
+        'dark-on-surface': '#E2E3E0',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E2E3E0',
+        'dark-inverse-on-surface': '#2F312F',
+        'dark-inverse-primary': '#406655',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar -->
+    <aside class="w-64 shrink-0 min-h-[1024px] bg-light-surface-container-low border-r border-light-outline-variant p-6 flex flex-col justify-between gap-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-8">
+        <div class="flex items-center justify-between gap-2">
+          <a href="../l-association/LAssociation.html" class="font-display text-headline-md text-light-primary">
+            <span data-design-text-token="headline-md">AILES</span>
+          </a>
+          <span data-design-text-token="label-sm" class="px-2.5 py-1 rounded-full bg-tint-sage text-light-primary font-label text-label-sm">Formateur</span>
+        </div>
+
+        <nav aria-label="Espace formateur" class="flex flex-col gap-1.5">
+          <a href="../dashboard-formateur/DashboardFormateur.html" class="w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Tableau de bord</span>
+          </a>
+          <a href="../dashboard-formateur-seances/DashboardFormateurSeances.html" class="w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-lg">Mes séances</span>
+          </a>
+          <a href="../dashboard-formateur-groupes/DashboardFormateurGroupes.html" class="w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg">Groupes &amp; élèves</span>
+          </a>
+          <a href="../dashboard-formateur-ressources/DashboardFormateurRessources.html" aria-current="page" class="w-full text-left flex items-center gap-3 px-4 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg">Ressources</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-4 pt-6 border-t border-light-outline-variant">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm">KB</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Karim Benali</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Mathématiques &amp; méthodo</span>
+          </div>
+        </div>
+        <a href="../l-association/LAssociation.html" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Retour au site</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="flex-1 min-w-0 p-8 flex flex-col gap-8 max-w-6xl">
+      <header class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Ressources pédagogiques</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Supports de cours, exercices et grilles de suivi partagés par l&#39;équipe.</p>
+        </div>
+        <button type="button" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">upload</span>
+          <span data-design-text-token="label-lg">Ajouter un support</span>
+        </button>
+      </header>
+
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-6 flex items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Fiches théorème de Thalès (3e)</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">PDF · 1,4 Mo · Mis à jour le 05/09/2026</span>
+          </div>
+          <button type="button" class="px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-md">Télécharger</span>
+          </button>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-6 flex items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Grille de suivi individuel</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">PDF · 420 Ko · Modèle trimestre 1</span>
+          </div>
+          <button type="button" class="px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-md">Télécharger</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+
+
+</body></html>

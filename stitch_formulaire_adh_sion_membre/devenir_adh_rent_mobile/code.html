@@ -1,0 +1,401 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devenir adhérent — AILES Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'tint-sage': '#E8EDE4',
+        'tint-sand': '#EFE2D1',
+        'tint-lavender': '#E6E8F4',
+        'success': '#1C4233',
+        'light-primary': '#022C1E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1C4233',
+        'light-on-primary-container': '#86AE9B',
+        'light-secondary': '#58641E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEA95',
+        'light-on-secondary-container': '#5E6A24',
+        'light-tertiary': '#3E1B1A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#58302E',
+        'light-on-tertiary-container': '#CF9894',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9F7',
+        'light-on-background': '#1A1C1B',
+        'light-surface': '#F9F9F7',
+        'light-surface-dim': '#DADAD7',
+        'light-surface-bright': '#F9F9F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F1',
+        'light-surface-container': '#EEEEEB',
+        'light-surface-container-high': '#E8E8E5',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#1A1C1B',
+        'light-surface-variant': '#DDE4DE',
+        'light-on-surface-variant': '#414844',
+        'light-outline': '#717974',
+        'light-outline-variant': '#C1C8C2',
+        'light-inverse-surface': '#2F312F',
+        'light-inverse-on-surface': '#F1F1EE',
+        'light-inverse-primary': '#A7D0BB',
+        'dark-primary': '#A7D0BB',
+        'dark-on-primary': '#103729',
+        'dark-primary-container': '#1C4233',
+        'dark-on-primary-container': '#86AE9B',
+        'dark-secondary': '#BFCE7C',
+        'dark-on-secondary': '#2B3400',
+        'dark-secondary-container': '#404C06',
+        'dark-on-secondary-container': '#AEBC6D',
+        'dark-tertiary': '#F3B8B4',
+        'dark-on-tertiary': '#4B2624',
+        'dark-tertiary-container': '#58302E',
+        'dark-on-tertiary-container': '#CF9894',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121412',
+        'dark-on-background': '#E2E3E0',
+        'dark-surface': '#121412',
+        'dark-surface-dim': '#121412',
+        'dark-surface-bright': '#383A38',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#1A1C1B',
+        'dark-surface-container': '#1E201F',
+        'dark-surface-container-high': '#282A29',
+        'dark-surface-container-highest': '#333533',
+        'dark-on-surface': '#E2E3E0',
+        'dark-surface-variant': '#414844',
+        'dark-on-surface-variant': '#C1C8C2',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#414844',
+        'dark-inverse-surface': '#E2E3E0',
+        'dark-inverse-on-surface': '#2F312F',
+        'dark-inverse-primary': '#406655',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['38px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&amp;family=PT+Sans:wght@400;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Compact Mobile Header -->
+    <header class="border-b border-light-outline-variant bg-light-surface">
+      <div class="px-4 py-3.5 flex items-center justify-between gap-4">
+        <a href="#top" class="font-display text-headline-sm text-light-primary tracking-tight">
+          <span data-design-text-token="headline-sm">AILES</span>
+        </a>
+        <!-- COMPONENT: button-tertiary -->
+        <a data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" href="#accueil" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md">Retour</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 px-4 py-6 flex flex-col gap-6">
+
+      <!-- Intro -->
+      <div class="flex flex-col gap-2">
+        <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-light-secondary">Adhésion loi 1901</span>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-light-primary text-balance">Devenir adhérent AILES</h1>
+        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">Soutenez nos ateliers éducatifs et participez à la vie de l&#39;association.</p>
+      </div>
+
+      <!-- Mobile Form -->
+      <form id="adhesion-form-mobile" novalidate class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-4 flex flex-col gap-6">
+
+        <!-- 1. Formule -->
+        <section aria-labelledby="m-section-formule" class="flex flex-col gap-3">
+          <h2 id="m-section-formule" class="font-headline text-headline-sm text-light-on-surface">
+            <span data-design-text-token="headline-sm">1. Formule annuelle</span>
+          </h2>
+
+          <!-- COMPONENT: radio-card -->
+          <fieldset data-component-id="radio-card" data-component-type="radio" data-component-variant="card-radio" class="flex flex-col gap-3">
+            <legend class="sr-only">Formule d&#39;adhésion annuelle</legend>
+
+            <label data-tier-card class="flex items-start justify-between gap-3 p-4 rounded-lg border border-light-outline-variant bg-light-surface-container-lowest cursor-pointer">
+              <div class="flex items-start gap-3">
+                <input type="radio" name="tier" value="mineur_etudiant" data-price="10" data-label="Tarif mineur &amp; étudiant" class="mt-1 h-4 w-4 text-light-primary border-light-outline focus:ring-light-primary">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Tarif mineur &amp; étudiant</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Moins de 18 ans et étudiants</span>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums shrink-0">10 €</span>
+            </label>
+
+            <label data-tier-card class="flex items-start justify-between gap-3 p-4 rounded-lg border-2 border-light-primary bg-light-surface-container-low cursor-pointer">
+              <div class="flex items-start gap-3">
+                <input type="radio" name="tier" value="standard" data-price="25" data-label="Tarif standard" checked class="mt-1 h-4 w-4 text-light-primary border-light-outline focus:ring-light-primary">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Tarif standard</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Pour tous les autres adhérents</span>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-primary tabular-nums shrink-0">25 €</span>
+            </label>
+          </fieldset>
+        </section>
+
+        <hr class="border-light-outline-variant">
+
+        <!-- 2. Coordonnées -->
+        <section aria-labelledby="m-section-coordonnees" class="flex flex-col gap-4">
+          <h2 id="m-section-coordonnees" class="font-headline text-headline-sm text-light-on-surface">
+            <span data-design-text-token="headline-sm">2. Vos coordonnées</span>
+          </h2>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Prénom *</span>
+            <input id="m-firstname" name="firstname" type="text" required placeholder="Ex. Camille" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Nom *</span>
+            <input id="m-lastname" name="lastname" type="text" required placeholder="Ex. Lefèvre" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Adresse e-mail *</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none">mail</span>
+              <input id="m-email" name="email" type="email" required inputmode="email" placeholder="camille.lefevre@mail.fr" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </div>
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Téléphone</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none">call</span>
+              <input id="m-phone" name="phone" type="tel" inputmode="tel" placeholder="06 12 34 56 78" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </div>
+          </label>
+
+          <div class="grid grid-cols-3 gap-3">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Code postal</span>
+              <input id="m-zip" name="zip" type="text" inputmode="numeric" placeholder="69003" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </label>
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="col-span-2 flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Ville</span>
+              <input id="m-city" name="city" type="text" placeholder="Lyon" class="w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant/70 focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            </label>
+          </div>
+        </section>
+
+        <hr class="border-light-outline-variant">
+
+        <!-- 3. Participation -->
+        <section aria-labelledby="m-section-implication" class="flex flex-col gap-3">
+          <h2 id="m-section-implication" class="font-headline text-headline-sm text-light-on-surface">
+            <span data-design-text-token="headline-sm">3. Participer (facultatif)</span>
+          </h2>
+          <fieldset data-component-id="checkbox-group" data-component-type="checkbox" data-component-variant="group" class="flex flex-col gap-2.5">
+            <legend class="sr-only">Actions qui vous intéressent</legend>
+            <label class="flex items-center gap-3 p-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest cursor-pointer">
+              <input type="checkbox" name="involvement" value="accompagnement" class="h-4 w-4 rounded-sm text-light-primary border-light-outline focus:ring-light-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Accompagnement scolaire</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest cursor-pointer">
+              <input type="checkbox" name="involvement" value="ateliers" class="h-4 w-4 rounded-sm text-light-primary border-light-outline focus:ring-light-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Ateliers découverte</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest cursor-pointer">
+              <input type="checkbox" name="involvement" value="familles" class="h-4 w-4 rounded-sm text-light-primary border-light-outline focus:ring-light-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Lien avec les familles</span>
+            </label>
+          </fieldset>
+        </section>
+
+        <hr class="border-light-outline-variant">
+
+        <!-- 4. Règlement & Résumé -->
+        <section aria-labelledby="m-section-reglement" class="flex flex-col gap-4">
+          <h2 id="m-section-reglement" class="font-headline text-headline-sm text-light-on-surface">
+            <span data-design-text-token="headline-sm">4. Règlement</span>
+          </h2>
+
+          <fieldset data-component-id="radio-standard" data-component-type="radio" data-component-variant="standard" class="flex flex-col gap-2.5">
+            <legend class="sr-only">Mode de règlement</legend>
+            <label class="flex items-center gap-3 p-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest cursor-pointer">
+              <input type="radio" name="payment_method" value="card" checked class="h-4 w-4 text-light-primary border-light-outline focus:ring-light-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Carte bancaire</span>
+            </label>
+            <label class="flex items-center gap-3 p-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest cursor-pointer">
+              <input type="radio" name="payment_method" value="sepa" class="h-4 w-4 text-light-primary border-light-outline focus:ring-light-primary">
+              <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Virement / SEPA</span>
+            </label>
+          </fieldset>
+
+          <!-- Tax Deduction Banner -->
+          <div class="bg-light-secondary-container rounded-lg p-3.5 flex flex-col gap-1">
+            <div class="flex items-center gap-2 text-light-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm">Déduction fiscale de 66 %</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary text-balance">
+              Coût réel après impôt : <strong id="m-net-cost" class="tabular-nums">8,50 €</strong> (reçu fiscal envoyé par e-mail).
+            </p>
+          </div>
+
+          <label data-component-id="checkbox-standard" data-component-type="checkbox" data-component-variant="standard" class="inline-flex items-start gap-3 cursor-pointer">
+            <input id="m-statuts" type="checkbox" name="statuts" value="accepted" required class="mt-0.5 h-4 w-4 rounded-sm text-light-primary border-light-outline focus:ring-light-primary">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">J&#39;accepte les statuts et la charte éducative d&#39;AILES. *</span>
+          </label>
+
+          <div id="m-feedback" role="status" class="hidden rounded-lg p-3.5 border text-body-sm"></div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="m-submit-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+            <span id="m-submit-text" data-design-text-token="label-lg">Valider mon adhésion — 25 €</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </button>
+        </section>
+
+      </form>
+    </main>
+
+    <!-- Compact Mobile Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low px-4 py-5">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-center">
+        © AILES — Association éducative loi 1901
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const form = document.getElementById('adhesion-form-mobile');
+      const tierInputs = form.querySelectorAll('input[name="tier"]');
+      const tierCards = form.querySelectorAll('[data-tier-card]');
+      const netCostEl = document.getElementById('m-net-cost');
+      const submitTextEl = document.getElementById('m-submit-text');
+      const feedback = document.getElementById('m-feedback');
+
+      function updateMobileTier() {
+        const selected = form.querySelector('input[name="tier"]:checked');
+        if (!selected) return;
+        const price = Number(selected.dataset.price || 25);
+        const net = (price * 0.34).toFixed(2).replace('.', ',');
+        netCostEl.textContent = net + ' €';
+        submitTextEl.textContent = 'Valider mon adhésion — ' + price + ' €';
+
+        tierCards.forEach(function (card) {
+          const input = card.querySelector('input[name="tier"]');
+          if (input && input.checked) {
+            card.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+            card.classList.add('border-2', 'border-light-primary', 'bg-light-surface-container-low');
+          } else {
+            card.classList.remove('border-2', 'border-light-primary', 'bg-light-surface-container-low');
+            card.classList.add('border', 'border-light-outline-variant', 'bg-light-surface-container-lowest');
+          }
+        });
+      }
+
+      tierInputs.forEach(function (input) {
+        input.addEventListener('change', updateMobileTier);
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const firstname = document.getElementById('m-firstname').value.trim();
+        const lastname = document.getElementById('m-lastname').value.trim();
+        const email = document.getElementById('m-email').value.trim();
+        const statuts = document.getElementById('m-statuts').checked;
+
+        feedback.classList.remove('hidden', 'bg-light-error-container', 'border-light-error', 'text-light-on-error-container', 'bg-tint-sage', 'border-light-primary', 'text-light-primary');
+
+        if (!firstname || !lastname || !email || !statuts) {
+          feedback.classList.add('bg-light-error-container', 'border-light-error', 'text-light-on-error-container');
+          feedback.textContent = 'Merci de compléter votre prénom, nom, e-mail et d’accepter les statuts.';
+          return;
+        }
+
+        const selected = form.querySelector('input[name="tier"]:checked');
+        const price = selected ? selected.dataset.price : '25';
+        feedback.classList.add('bg-tint-sage', 'border-light-primary', 'text-light-primary');
+        feedback.textContent = 'Merci ' + firstname + ' ! Votre adhésion (' + price + ' €) est prête pour le règlement.';
+      });
+    })();
+  </script>
+
+
+</body></html>
