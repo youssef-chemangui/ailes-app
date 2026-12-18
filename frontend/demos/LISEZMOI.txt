@@ -1,0 +1,16 @@
+DÉMOS AILES : UN DOSSIER PAR MODULE
+===================================
+
+Chaque dossier marche seul : double-cliquez sur son index.html (Chrome, Edge ou Firefox).
+Aucune installation, pas de base de données : ce sont des maquettes avec des données d'exemple.
+En haut de la page, choisissez le rôle (adhérent, formateur, administrateur…) pour voir ce que chacun peut faire.
+
+  documents/   Gestion des documents : déposer, chercher, télécharger, documents officiels du bureau.
+  votes/       Gestion des votes : créer, ouvrir, voter (vote secret), clôturer, supprimer.
+  groupes/     Groupes de travail : feuilles de travail écrites à plusieurs, vote à côté, membres, messages.
+  agenda/      Agenda : AG, repas, animations, actions ; inscription et désistement.
+  adhesion/    Adhésion : tarifs, formulaire, validation par le bureau, paiement HelloAsso.
+               Le paiement demande le petit serveur : voir adhesion/LISEZMOI.txt.
+
+Les données reviennent à l'état de départ quand on recharge la page
+(sauf le texte des feuilles de travail, gardé dans le navigateur).

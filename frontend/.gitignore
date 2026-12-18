@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+dist-fichier/
+dist-demos/
+demos/adhesion/.env
+demos/adhesion/paiements.json

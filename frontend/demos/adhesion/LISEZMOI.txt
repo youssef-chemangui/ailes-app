@@ -1,0 +1,26 @@
+DÉMO « ADHÉSION ET PAIEMENT HELLOASSO »
+=======================================
+
+Sans paiement : double-cliquez sur index.html. Tout marche sauf le bouton HelloAsso.
+
+Avec le paiement HelloAsso (Node 18 ou plus) :
+
+1. Copiez « .env.exemple » en « .env » et mettez-y la clé API HelloAsso :
+   client id, client secret et nom court de l'association.
+   Pour une démo, utilisez le bac à sable (HELLOASSO_SANDBOX=oui) :
+   compte de test sur www.helloasso-sandbox.com, aucun vrai paiement.
+2. Dans ce dossier :   node serveur.mjs
+3. Ouvrez https://localhost:3443
+   Le navigateur prévient que le certificat n'est pas reconnu (certificat local de la démo) :
+   « Paramètres avancés » > « Continuer vers localhost ».
+   HelloAsso exige une adresse https pour revenir sur le site après le paiement.
+
+Parcours de la démo :
+1. Rôle « Visiteur » : Tarifs, puis le formulaire de demande d'adhésion.
+2. Rôle « Administrateur » : Demandes d'adhésion > vérifier les pièces > Valider.
+3. Dans « Demandes traitées » : « Payer … avec HelloAsso » (le lien que reçoit le nouvel adhérent).
+4. Payer sur la page HelloAsso (bac à sable : carte de test donnée par HelloAsso).
+5. Retour sur le site : le serveur redemande à HelloAsso si le paiement est confirmé,
+   puis le paiement apparaît dans Cotisations (et dans paiements.json).
+
+La clé API reste dans .env, côté serveur : elle n'est jamais envoyée au navigateur.

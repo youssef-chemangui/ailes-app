@@ -1,0 +1,222 @@
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/lexend/wght.css';
+@import '@fontsource/source-code-pro/500.css';
+@import 'material-symbols/outlined.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Thème AILES
+ * - Titres en Fraunces (serif chaleureuse, ton « savoir ») ; texte en Lexend, police conçue pour faciliter la lecture.
+ * - Bleu encre + ambre. Le vert est réservé aux confirmations (réussite, validé).
+ * - Verre liquide : surfaces translucides, floues et saturées, avec un reflet sur l'arête haute.
+ */
+@layer base {
+  h1, h2, h3 { @apply font-display text-tertiary; font-optical-sizing: auto; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-primary-container; }
+  html { scroll-behavior: smooth; }
+  body { overflow-x: clip; background: #F4F4F1; }
+  /* Fond : deux halos de couleur très doux qui dérivent lentement. Ils donnent de la matière au verre. */
+  body::before, body::after {
+    content: ''; position: fixed; z-index: -1; pointer-events: none; border-radius: 9999px; will-change: transform;
+  }
+  body::before {
+    width: 70vmax; height: 70vmax; left: -20vmax; top: -30vmax;
+    background: radial-gradient(closest-side, rgba(28, 66, 51, 0.22), rgba(28, 66, 51, 0) 70%);
+    animation: derive 28s ease-in-out infinite alternate;
+  }
+  body::after {
+    width: 60vmax; height: 60vmax; right: -18vmax; bottom: -26vmax;
+    background: radial-gradient(closest-side, rgba(219, 234, 149, 0.2), rgba(219, 234, 149, 0) 70%);
+    animation: derive 34s ease-in-out infinite alternate-reverse;
+  }
+  #root { position: relative; isolation: isolate; }
+  #root::before {
+    content: ''; position: fixed; z-index: -1; pointer-events: none; width: 46vmax; height: 46vmax; left: 45%; top: 30%;
+    border-radius: 9999px; background: radial-gradient(closest-side, rgba(219, 234, 149, 0.14), rgba(219, 234, 149, 0) 70%);
+    animation: derive 40s ease-in-out infinite alternate;
+  }
+  ::selection { background: #DBEA95; color: #022C1E; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  /* Verre liquide : translucide, flou, saturé, arête haute éclairée. */
+  .liquid, .glass, .glass-strong {
+    position: relative; isolation: isolate;
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.38));
+    -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.3),
+      0 1px 2px rgba(2, 44, 30, 0.05),
+      0 12px 32px -14px rgba(2, 44, 30, 0.22);
+  }
+  .liquid::before, .glass::before, .glass-strong::before {
+    content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(120% 70% at 12% -10%, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 55%);
+  }
+  .glass-strong { background: linear-gradient(140deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7)); }
+  /* Verre teinté pour les surfaces sombres (bandeau, carte mise en avant). */
+  .liquid-dark {
+    position: relative; isolation: isolate; color: #fff;
+    background: linear-gradient(140deg, rgba(28, 66, 51, 0.94), rgba(2, 44, 30, 0.96));
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 18px 40px -18px rgba(2, 44, 30, 0.6);
+  }
+
+  .card {
+    @apply min-w-0 rounded-lg;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.66));
+    -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(2, 44, 30, 0.06), 0 1px 2px rgba(2, 44, 30, 0.04), 0 10px 28px -18px rgba(2, 44, 30, 0.2);
+  }
+  .card-hover { @apply transition-all duration-200; }
+  .card-hover:hover { transform: translateY(-3px); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(28, 66, 51, 0.14), 0 18px 36px -18px rgba(2, 44, 30, 0.32); }
+
+  /* Pastilles d'icône des cartes et titres. */
+  .icon-tile { @apply grid shrink-0 place-items-center rounded-md text-primary-container; background: linear-gradient(140deg, #EEF3EA, #DCE7D5); box-shadow: inset 0 1px 0 #fff; }
+  .icon-tile-amber { @apply grid shrink-0 place-items-center rounded-md text-secondary; background: linear-gradient(140deg, #F5F8E4, #E6EFB9); box-shadow: inset 0 1px 0 #fff; }
+
+  .input {
+    @apply w-full rounded-md border-outline-variant bg-white/80 text-body-md text-on-surface transition-all
+      placeholder:text-outline/80 hover:border-primary-container/40 focus:border-primary-container focus:bg-white focus:ring-4 focus:ring-primary-container/10;
+    box-shadow: inset 0 1px 2px rgba(2, 44, 30, 0.04);
+  }
+  .input:disabled { @apply cursor-not-allowed bg-surface-container/70 text-on-surface-variant; }
+  .field-error .input { @apply border-error bg-error-container/25 focus:border-error focus:ring-error/15; }
+  .input-icon { @apply pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-outline transition-colors; }
+  .relative:focus-within > .input-icon { @apply text-primary-container; }
+  .field-error .input-icon { @apply text-error; }
+  /* Champ date natif invisible : il sert seulement à ouvrir le calendrier du navigateur. */
+  .native-picker { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+
+  .label { @apply mb-1.5 block text-label-md text-on-surface; }
+  .hint { @apply mt-1 text-body-sm text-on-surface-variant; }
+  .msg-error { @apply mt-1 flex items-center gap-1 text-body-sm text-error; }
+
+  .eyebrow { @apply mb-2 inline-flex items-center gap-2 text-label-sm uppercase text-secondary; }
+  .eyebrow::before { content: ''; @apply h-px w-6 bg-secondary/60; }
+
+  .tab { @apply relative z-10 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-label-lg text-on-surface-variant transition-colors hover:text-primary; }
+  .tab-active { @apply text-on-primary hover:text-on-primary; }
+
+  .table-pro thead { @apply bg-white/50 text-label-md text-on-surface-variant; }
+  .table-pro th { @apply px-4 py-3 font-medium; }
+  .table-pro td { @apply px-4 py-3; }
+  .table-pro tbody tr { @apply border-t border-outline-variant/70 transition-colors hover:bg-white/60; }
+}
+
+/* Indicateur qui glisse sous l'option active (onglets, choix, navigation). */
+.glisse-pill {
+  position: absolute; left: 0; top: 0; z-index: 0; border-radius: 9999px; pointer-events: none;
+  background: linear-gradient(135deg, #1C4233, #022C1E);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 16px -6px rgba(2, 44, 30, 0.55);
+  transition: transform 0.4s cubic-bezier(0.3, 1.25, 0.5, 1), width 0.4s cubic-bezier(0.3, 1.25, 0.5, 1), height 0.3s ease;
+}
+.glisse-pill-clair {
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.78));
+  box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgba(2, 44, 30, 0.08), 0 4px 12px -4px rgba(2, 44, 30, 0.25);
+}
+
+/* Infobulle des boutons à icône. */
+.tip { position: relative; }
+.tip::after {
+  content: attr(data-tip); position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translate(-50%, 4px);
+  white-space: nowrap; padding: 4px 8px; border-radius: 8px; background: rgba(2, 44, 30, 0.92); color: #fff;
+  font: 500 11.5px/14px 'Lexend Variable', sans-serif; pointer-events: none; z-index: 30; display: none;
+}
+.tip:hover::after, .tip:focus-visible::after { display: block; transform: translate(-50%, 0); animation: fondu 0.12s ease-out; }
+/* Sur écran tactile, pas d'infobulle (le libellé reste lu par les lecteurs d'écran). */
+@media (hover: none) { .tip::after { display: none !important; } }
+
+/* Fenêtres : verre liquide, fond flouté, apparition douce. */
+.modal {
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.84));
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: inset 0 1px 0 #fff, 0 30px 70px -24px rgba(2, 44, 30, 0.5);
+}
+.modal[open] { animation: apparition 0.24s cubic-bezier(0.2, 1, 0.4, 1); }
+.modal::backdrop { background: rgba(2, 44, 30, 0.25); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.toast { animation: glisse 0.3s cubic-bezier(0.2, 1, 0.4, 1); }
+.page { animation: fondu 0.3s ease-out; }
+@keyframes apparition { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes glisse { from { opacity: 0; transform: translateX(24px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes fondu { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes derive { from { transform: translate(0, 0) scale(1); } to { transform: translate(6vmax, 4vmax) scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+.icon-filled { font-variation-settings: 'FILL' 1; }
+* { scrollbar-width: thin; scrollbar-color: #C1C8C2 transparent; }
+
+.material-symbols-outlined { font-size: 20px; line-height: 1; vertical-align: middle; }
+
+/* FullCalendar aux couleurs AILES */
+.fc { --fc-border-color: rgba(2, 44, 30, 0.1); --fc-today-bg-color: rgba(28, 66, 51, 0.07);
+  --fc-event-bg-color: #1C4233; --fc-event-border-color: #1C4233; --fc-neutral-bg-color: rgba(255, 255, 255, 0.5);
+  --fc-list-event-hover-bg-color: #fff; --fc-page-bg-color: transparent; --fc-now-indicator-color: #1C4233; font-size: 13.5px; }
+.fc .fc-scrollgrid { border-radius: 14px; overflow: hidden; background: rgba(255, 255, 255, 0.45); }
+.fc .fc-col-header-cell { background: rgba(255, 255, 255, 0.6); padding: 6px 0; font-weight: 500; text-transform: capitalize; }
+.fc .fc-col-header-cell-cushion, .fc .fc-daygrid-day-number { color: #414844; text-decoration: none; }
+.fc .fc-day-today .fc-daygrid-day-number { background: #1C4233; color: #fff; border-radius: 9999px; min-width: 26px; text-align: center; margin: 3px; padding: 2px 6px; }
+.fc .fc-daygrid-event, .fc .fc-timegrid-event {
+  border-radius: 8px; padding: 3px 7px; border-style: solid; border-width: 0 0 0 3px; cursor: pointer;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: filter 0.15s ease;
+}
+.fc .fc-daygrid-event:hover, .fc .fc-timegrid-event:hover { filter: brightness(0.95) saturate(1.2); }
+.fc .fc-timegrid-event .fc-event-main { padding: 0; font-size: 12.5px; }
+.fc .fc-timegrid-event-harness-inset .fc-timegrid-event { box-shadow: 0 0 0 1px #fff; }
+.fc .fc-daygrid-dot-event { background: rgba(255, 255, 255, 0.8); box-shadow: none; }
+.fc .fc-timegrid-slot { height: 2.2em; }
+.fc .fc-timegrid-axis-cushion, .fc .fc-timegrid-slot-label-cushion { color: #717974; font-size: 12px; }
+/* Vue liste, inspirée des listes groupées d'Apple :
+   un en-tête par jour, puis un bloc de verre qui regroupe les événements du jour,
+   séparés par un filet fin décalé après l'heure. */
+.fc .fc-list { border: 0; }
+.fc .fc-list-table, .fc .fc-list-table tbody, .fc .fc-list-table tr,
+.fc .fc-list-table th, .fc .fc-list-table td { display: block; }
+.fc .fc-list-table .fc-list-event-graphic { display: none; }
+.fc .fc-list-day > th { background: transparent !important; border: 0; position: static; text-align: left; }
+.fc .fc-list-day-cushion { background: transparent !important; padding: 26px 2px 10px; }
+.fc .fc-list-table tbody > tr:first-child .fc-list-day-cushion { padding-top: 2px; }
+.fc .fc-list-event { cursor: pointer; }
+.fc .fc-list-table .fc-list-event > td {
+  position: relative; border: solid rgba(255, 255, 255, 0.85); border-width: 0 1px; padding: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.72));
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  transition: background-color 0.2s ease;
+}
+.fc .fc-list-event:hover > td { background: rgba(255, 255, 255, 0.97); }
+.fc .fc-list-event > td:has(.ligne-evt:focus-visible) { box-shadow: inset 0 0 0 2px #1C4233; }
+.fc .fc-list-day + .fc-list-event > td { border-top-width: 1px; border-radius: 20px 20px 0 0; box-shadow: inset 0 1px 0 #fff; }
+.fc .fc-list-event:has(+ .fc-list-day) > td, .fc .fc-list-event:last-child > td {
+  border-bottom-width: 1px; border-radius: 0 0 20px 20px;
+  box-shadow: 0 18px 30px -22px rgba(2, 44, 30, 0.45), 0 2px 6px -4px rgba(2, 44, 30, 0.15);
+}
+.fc .fc-list-day + .fc-list-event:has(+ .fc-list-day) > td, .fc .fc-list-day + .fc-list-event:last-child > td { border-radius: 20px; }
+.fc .fc-list-event + .fc-list-event > td::before {
+  content: ''; position: absolute; top: 0; left: 92px; right: 18px; height: 1px; background: rgba(2, 44, 30, 0.12);
+}
+.fc .fc-list-day.fc-day-past .fc-list-day-cushion, .fc .fc-list-event.fc-event-past .ligne-evt { opacity: 0.6; }
+.fc .fc-list-empty { background: transparent; }
+@media (max-width: 640px) { .fc .fc-list-event + .fc-list-event > td::before { left: 74px; right: 12px; } }
+
+/* Éditeur collaboratif (TipTap + Yjs) */
+.ProseMirror { min-height: 320px; outline: none; padding: 16px; }
+.ProseMirror p { margin: 0 0 0.75em; }
+.ProseMirror h2 { font-size: 22px; margin: 0.5em 0; }
+.ProseMirror ul { list-style: disc; padding-left: 1.5em; }
+.ProseMirror ol { list-style: decimal; padding-left: 1.5em; }
+.collaboration-cursor__caret { position: relative; margin-left: -1px; margin-right: -1px; border-left: 2px solid; border-right: 2px solid; word-break: normal; pointer-events: none; }
+.collaboration-cursor__label { position: absolute; top: -1.4em; left: -1px; font-size: 11px; font-weight: 600; line-height: normal; user-select: none; color: #fff; padding: 1px 6px; border-radius: 6px 6px 6px 0; white-space: nowrap; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; } body::before, body::after, #root::before { display: none; }
+  .card, .liquid { box-shadow: none; backdrop-filter: none; background: #fff; }
+}
